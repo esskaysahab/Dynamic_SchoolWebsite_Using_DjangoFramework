@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Excellence Academy{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-3">About Excellence Academy</h1>
+                <p class="lead text-muted">Empowering minds, building futures since our founding</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="card-title mb-4">Our Mission</h2>
+                        <p class="lead">We are committed to providing quality education that empowers students to reach their full potential.</p>
+                        
+                        <h3 class="mt-4 mb-3">Our Vision</h3>
+                        <p>To be a leading educational institution that fosters academic excellence, character development, and innovation in learning.</p>
+                        
+                        <h3 class="mt-4 mb-3">Our Values</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Academic Excellence</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Character Development</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Innovation in Learning</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Community Engagement</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Diversity and Inclusion</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Faculty Section -->
+{% if faculty %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-3">Our Faculty</h2>
+                <p class="text-muted">Meet our dedicated team of educators and professionals</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for member in faculty %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    {% if member.image %}
+                        <img src="{{ member.image.url }}" class="card-img-top" alt="{{ member.name }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-user text-primary" style="font-size: 4rem;"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ member.name }}</h5>
+                        <p class="text-muted mb-2">{{ member.position }}</p>
+                        {% if member.department %}
+                            <p class="text-muted mb-3">{{ member.department }}</p>
+                        {% endif %}
+                        {% if member.bio %}
+                            <p class="card-text">{{ member.bio|truncatewords:20 }}</p>
+                        {% endif %}
+                        {% if member.email %}
+                            <a href="mailto:{{ member.email }}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-envelope me-1"></i>Contact
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'core:faculty_list' %}" class="btn btn-primary">
+                View All Faculty <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Achievements Section -->
+{% if achievements %}
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-3">Our Achievements</h2>
+                <p class="text-muted">Celebrating our successes and milestones</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for achievement in achievements %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    {% if achievement.image %}
+                        <img src="{{ achievement.image.url }}" class="card-img-top" alt="{{ achievement.title }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-primary">{{ achievement.category }}</span>
+                            <small class="text-muted">{{ achievement.date_achieved|date:"M d, Y" }}</small>
+                        </div>
+                        <h5 class="card-title">{{ achievement.title }}</h5>
+                        <p class="card-text text-muted">{{ achievement.description|truncatewords:25 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'core:achievement_detail' achievement.pk %}" class="btn btn-sm btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'core:achievements' %}" class="btn btn-primary">
+                View All Achievements <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color) 0%, #3b82f6 100%); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4">Join Our Community</h2>
+        <p class="lead mb-4">Be part of our journey towards excellence in education</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'courses:program_list' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-graduation-cap me-2"></i>Explore Programs
+            </a>
+            <a href="{% url 'contact:contact' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-envelope me-2"></i>Get in Touch
+            </a>
+            <a href="{% url 'events:event_list' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-calendar me-2"></i>Upcoming Events
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %} 
